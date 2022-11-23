@@ -1,6 +1,6 @@
-import { useAppDispatch } from "../redux/hooks";
-import { UserRegisterData } from "../types/types";
-import { openModalActionCreator } from "../redux/features/uiSlice/uiSlice";
+import { useAppDispatch } from "../../redux/hooks";
+import { UserRegisterData } from "../../types/types";
+import { openModalActionCreator } from "../../redux/features/uiSlice/uiSlice";
 
 const useUser = () => {
   const url = process.env.REACT_APP_API_URL_LOCAL!;
