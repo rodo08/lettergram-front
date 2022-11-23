@@ -29,3 +29,5 @@ const useUser = () => {
 
   return { registerUser };
 };
+
+export default useUser;
