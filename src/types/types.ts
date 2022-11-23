@@ -8,6 +8,10 @@ export interface UserState extends User {
   isLogged: boolean;
 }
 
+export interface UiState {
+  modal: string;
+}
+
 export interface UserCredentials {
   username: string;
   password: string;
