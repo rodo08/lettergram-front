@@ -20,3 +20,8 @@ export interface UserCredentials {
 export interface UserRegisterData extends UserCredentials {
   email: string;
 }
+
+export interface JwtCustomPayload {
+  id: string;
+  username: string;
+}
