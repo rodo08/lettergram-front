@@ -5,6 +5,7 @@ const mainStyleColors = {
   highlightColor: "#fe675d",
   modalErrorColorBackground: "#ffe4e4",
   modalSuccessColorBackground: "#e4ffe7",
+  clearBackground: "#fff;",
 };
 
 export default mainStyleColors;
