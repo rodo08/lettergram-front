@@ -1,7 +1,8 @@
 import React from "react";
 import Header from "../Header/Header";
 import HeaderStyled from "../Header/HeaderStyled";
-import RegisterForm from "../RegisterForm/RegisterFrom";
+import RegisterForm from "../RegisterForm/RegisterForm";
+import RegisterFormStyled from "../RegisterForm/RegisterFormStyled";
 
 const App = () => {
   return (
@@ -10,7 +11,9 @@ const App = () => {
         <HeaderStyled>
           <Header />
         </HeaderStyled>
-        <RegisterForm />
+        <RegisterFormStyled>
+          <RegisterForm />
+        </RegisterFormStyled>
       </div>
     </>
   );
