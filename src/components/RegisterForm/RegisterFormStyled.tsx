@@ -1,28 +1,11 @@
 import styled from "styled-components";
 import mainStyleColors from "../../styles/Theme";
 
-const RegisterFormStyled = styled.div`
+export const RegisterFormStyled = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-
-  .registerFormStyle__wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .register-form__highlight {
-    color: ${mainStyleColors.primaryColor};
-  }
-
-  form {
-    border: solid 1px ${mainStyleColors.highlightColor};
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    width: 262px;
-  }
+  border-bottom: solid 1px ${mainStyleColors.primaryColor};
 
   input {
     background-color: ${mainStyleColors.clearBackground};
@@ -35,7 +18,23 @@ const RegisterFormStyled = styled.div`
     padding-left: 8px;
   }
 
+  .register-form__top {
+    padding-top: 30px;
+    padding-bottom: 20px;
+  }
+
+  .register-form__bottom {
+    padding-bottom: 40px;
+  }
+
+  div {
+    display: flex;
+    justify-content: center;
+  }
+
   .register-form__upper-text {
+    display: flex;
+    justify-content: center;
     padding-top: 42px;
     padding-bottom: 20px;
   }
@@ -48,27 +47,36 @@ const RegisterFormStyled = styled.div`
     padding-left: 8px;
   }
 
-  .register-form__button {
-    color: ${mainStyleColors.clearBackground};
-    background-color: ${mainStyleColors.primaryColor};
-    margin-top: 20px;
-    margin-bottom: 30px;
-    width: 260px;
-    height: 40px;
-    border: none;
-  }
-
   .register-form__redirection {
+    display: flex;
+    justify-content: center;
     color: ${mainStyleColors.highlightColor};
     padding-top: 0;
     padding-bottom: 28px;
   }
 
   .register-form__login-link {
+    text-align: center;
     text-decoration: none;
     color: ${mainStyleColors.primaryColor};
     font-weight: bold;
   }
 `;
 
-export default RegisterFormStyled;
+export const FormStyled = styled.form`
+  border: solid 1px ${mainStyleColors.highlightColor};
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 262px;
+`;
+
+export const ButtonStyled = styled.button`
+  color: ${mainStyleColors.clearBackground};
+  background-color: ${mainStyleColors.primaryColor};
+  margin-top: 20px;
+  margin-bottom: 30px;
+  width: 260px;
+  height: 40px;
+  border: none;
+`;
