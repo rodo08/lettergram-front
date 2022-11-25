@@ -16,7 +16,7 @@ const RegisterForm = (): JSX.Element => {
         <label htmlFor="email">email</label>
         <input type="text" id="email" placeholder="provide a valid email" />
       </FormStyled>
-      <Button text="register" action={() => {}} />
+      <Button text="register" action={() => {}} ariaLabel={""} />
 
       <span className="register-form__bottom">
         already registered?{" "}
