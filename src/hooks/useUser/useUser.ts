@@ -3,12 +3,12 @@ import { UserRegisterData } from "../../types/types";
 import { openModalActionCreator } from "../../redux/features/uiSlice/uiSlice";
 
 const useUser = () => {
-  const url = process.env.REACT_APP_API_URL_LOCAL!;
+  const url = process.env.REACT_APP_API_URL!;
   const dispatch = useAppDispatch();
 
   const registerUser = async (userData: UserRegisterData) => {
     try {
-      const responseData = await fetch(`${url}/users/register`, {
+      const responseData = await fetch(`${url}/users/signup`, {
         method: "POST",
         body: JSON.stringify(userData),
         headers: {
