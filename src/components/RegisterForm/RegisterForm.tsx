@@ -9,14 +9,20 @@ const RegisterForm = (): JSX.Element => {
         to register please fill the following:
       </span>
       <FormStyled>
-        <label htmlFor="username">username</label>
-        <input type="text" id="username" placeholder="choose an username" />
-        <label htmlFor="password">password</label>
-        <input type="text" id="username" placeholder="choose a password" />
-        <label htmlFor="email">email</label>
-        <input type="text" id="email" placeholder="provide a valid email" />
+        <div className="register-form__form-stroke">
+          <label htmlFor="username">username</label>
+          <input type="text" id="username" placeholder="choose an username" />
+          <label htmlFor="password">password</label>
+          <input
+            type="password"
+            id="username"
+            placeholder="choose a password"
+          />
+          <label htmlFor="email">email</label>
+          <input type="text" id="email" placeholder="provide a valid email" />
+        </div>
+        <Button text="register" action={() => {}} ariaLabel={""} />
       </FormStyled>
-      <Button text="register" action={() => {}} ariaLabel={""} />
 
       <span className="register-form__bottom">
         already registered?{" "}
