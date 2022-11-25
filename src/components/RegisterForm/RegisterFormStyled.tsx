@@ -65,13 +65,3 @@ export const FormStyled = styled.form`
   justify-content: center;
   width: 262px;
 `;
-
-export const ButtonStyled = styled.button`
-  color: ${mainStyleColors.clearBackground};
-  background-color: ${mainStyleColors.primaryColor};
-  margin-top: 20px;
-  margin-bottom: 30px;
-  width: 260px;
-  height: 40px;
-  border: none;
-`;

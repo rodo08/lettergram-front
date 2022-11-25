@@ -5,6 +5,7 @@ interface ButtonProps {
   action: () => void;
   className?: string;
   isDisabled?: boolean;
+  ariaLabel: string;
 }
 
 const Button = ({
