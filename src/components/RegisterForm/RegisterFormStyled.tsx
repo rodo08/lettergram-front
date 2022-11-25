@@ -24,12 +24,8 @@ export const RegisterFormStyled = styled.div`
   }
 
   .register-form__bottom {
-    padding-bottom: 40px;
-  }
-
-  div {
-    display: flex;
-    justify-content: center;
+    padding-bottom: 30px;
+    text-decoration: none;
   }
 
   .register-form__upper-text {
@@ -37,6 +33,12 @@ export const RegisterFormStyled = styled.div`
     justify-content: center;
     padding-top: 42px;
     padding-bottom: 20px;
+  }
+
+  a {
+    font-weight: bold;
+    text-decoration: none;
+    color: ${mainStyleColors.primaryColor};
   }
 
   label {
@@ -53,13 +55,6 @@ export const RegisterFormStyled = styled.div`
     color: ${mainStyleColors.highlightColor};
     padding-top: 0;
     padding-bottom: 28px;
-  }
-
-  .register-form__login-link {
-    text-align: center;
-    text-decoration: none;
-    color: ${mainStyleColors.primaryColor};
-    font-weight: bold;
   }
 `;
 

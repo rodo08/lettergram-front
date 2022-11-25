@@ -1,8 +1,5 @@
-import {
-  ButtonStyled,
-  FormStyled,
-  RegisterFormStyled,
-} from "./RegisterFormStyled";
+import Button from "../Button/Button";
+import { FormStyled, RegisterFormStyled } from "./RegisterFormStyled";
 
 const RegisterForm = (): JSX.Element => {
   return (
@@ -19,7 +16,8 @@ const RegisterForm = (): JSX.Element => {
         <label htmlFor="email">email</label>
         <input type="text" id="email" placeholder="provide a valid email" />
       </FormStyled>
-      <ButtonStyled>register</ButtonStyled>
+      <Button text="register" action={() => {}} />
+
       <span className="register-form__bottom">
         already registered?{" "}
         <a className="" href="https:www.google.com">
