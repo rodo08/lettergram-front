@@ -28,7 +28,7 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "test:coverage": "react-scripts test --coverage --watchAll=false",
+    "test:coverage": "npm test -- --coverage --watchAll=false",
     "eject": "react-scripts eject",
     "prepare": "husky install"
   },
@@ -52,8 +52,6 @@
   },
   "jest": {
     "collectCoverageFrom": [
-      "src/**/*.test.tsx",
-      "src/**/*.test.ts",
       "!src/index.tsx",
       "!src/setupTests.ts",
       "!src/react-app-env.d.ts",
