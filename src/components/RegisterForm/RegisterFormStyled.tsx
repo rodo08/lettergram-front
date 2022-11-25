@@ -5,7 +5,7 @@ export const RegisterFormStyled = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  border-bottom: solid 1px ${mainStyleColors.primaryColor};
+  border: none;
 
   input {
     background-color: ${mainStyleColors.clearBackground};
@@ -47,6 +47,7 @@ export const RegisterFormStyled = styled.div`
     background-color: ${mainStyleColors.highlightColor};
     line-height: 40px;
     padding-left: 8px;
+    display: block;
   }
 
   .register-form__redirection {
@@ -56,10 +57,14 @@ export const RegisterFormStyled = styled.div`
     padding-top: 0;
     padding-bottom: 28px;
   }
+
+  .register-form__form-stroke {
+    border: 1px solid ${mainStyleColors.highlightColor};
+  }
 `;
 
 export const FormStyled = styled.form`
-  border: solid 1px ${mainStyleColors.highlightColor};
+  border: none;
   display: flex;
   flex-direction: column;
   justify-content: center;
