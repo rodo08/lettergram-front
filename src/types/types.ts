@@ -9,7 +9,17 @@ export interface UserState extends User {
 }
 
 export interface UiState {
-  modal: string;
+  modal: {
+    text: string;
+    showModal: boolean;
+    isError: boolean;
+  };
+  isLoading: boolean;
+}
+
+export interface ShowModalActionPayload {
+  isError: boolean;
+  text: string;
 }
 
 export interface UserCredentials {
