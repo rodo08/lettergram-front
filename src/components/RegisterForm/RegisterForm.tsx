@@ -52,6 +52,7 @@ const RegisterForm = (): JSX.Element => {
           <label htmlFor="username">username</label>
           <input
             type="text"
+            autoComplete="off"
             id="username"
             placeholder="choose an username"
             onChange={handleInputChange}
@@ -59,6 +60,7 @@ const RegisterForm = (): JSX.Element => {
           <label htmlFor="password">password</label>
           <input
             type="password"
+            autoComplete="off"
             id="password"
             placeholder="choose a password"
             onChange={handleInputChange}
@@ -66,6 +68,7 @@ const RegisterForm = (): JSX.Element => {
           <label htmlFor="email">email</label>
           <input
             type="text"
+            autoComplete="off"
             id="email"
             placeholder="provide a valid email"
             onChange={handleInputChange}
