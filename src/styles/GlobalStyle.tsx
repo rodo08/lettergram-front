@@ -7,13 +7,14 @@ const GlobalStyle = createGlobalStyle`
 
 * {
   box-sizing: border-box;
-  background-color: ${mainStyleColors.backgroundColor}
 }
 
 body,
 html {
   margin: 0;
   font-family: "", sans-serif;
+    background-color: ${mainStyleColors.backgroundColor}
+
 }
 
 button,
