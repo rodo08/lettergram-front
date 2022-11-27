@@ -9,6 +9,11 @@ const ButtonStyled = styled.button`
   width: 260px;
   height: 40px;
   border: none;
+  :hover {
+    background-color: ${mainStyleColors.clearBackground};
+    border: 1px solid ${mainStyleColors.primaryColor};
+    color: ${mainStyleColors.primaryColor};
+  }
 `;
 
 export default ButtonStyled;

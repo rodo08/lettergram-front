@@ -1,29 +1,35 @@
-import { useCallback, useEffect } from "react";
-import { closeModalActionCreator } from "../../redux/features/uiSlice/uiSlice";
-import { useAppDispatch, useAppSelector } from "../../redux/hooks";
 import ModalStyled from "./ModalStyled";
+import { ReactComponent as Icon } from "../../images/pluma-01.svg";
+import { useAppDispatch } from "../../redux/hooks";
+import { hiddenModalActionCreator } from "../../redux/features/uiSlice/uiSlice";
 
-const Modal = (): JSX.Element => {
-  const { modal: modalText } = useAppSelector(({ ui }) => ui);
+interface ModalProps {
+  text: string;
+  isError: boolean;
+}
+
+const Modal = ({ text, isError }: ModalProps): JSX.Element => {
   const dispatch = useAppDispatch();
 
-  const closeModal = useCallback(() => {
-    dispatch(closeModalActionCreator());
-  }, [dispatch]);
-
-  /*useEffect(() => {
-    const timer = setTimeout(() => {
-      closeModal();
-    }, 3000);
-    return () => {
-      clearTimeout(timer);
-    };
-  }, [closeModal]);*/
+  const hideModal = () => {
+    dispatch(hiddenModalActionCreator());
+  };
 
   return (
     <>
       <ModalStyled>
-        <div onClick={closeModal}>{modalText}</div>
+        <div>
+          <span>
+            {isError
+              ? "Oops, something weird happened, please try again later"
+              : "Register completed! Welcome to Lettergram!"}
+          </span>
+          <Icon
+            className="modal__close"
+            onClick={hideModal}
+            aria-label="Close modal info"
+          />
+        </div>
       </ModalStyled>
     </>
   );
