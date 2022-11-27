@@ -10,12 +10,10 @@ export const RegisterFormStyled = styled.div`
   input {
     background-color: ${mainStyleColors.clearBackground};
     border: 0;
+    padding-left: 8px;
     height: 40px;
     width: 260px;
-  }
-
-  input::placeholder {
-    padding-left: 8px;
+    font-size: 16px;
   }
 
   .register-form__top {
