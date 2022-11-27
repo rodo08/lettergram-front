@@ -5,7 +5,7 @@ import RegisterForm from "../RegisterForm/RegisterForm";
 
 const App = () => {
   const {
-    modal: { text, isError, showModal },
+    modal: { showModal },
   } = useAppSelector((action) => action.ui);
 
   return (
