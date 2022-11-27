@@ -1,49 +1,37 @@
-import { emptyModalMock } from "../../../hooks/mocks/uiMocks";
-import {
-  closeModalActionCreator,
-  openModalActionCreator,
-  uiReducer,
-} from "./uiSlice";
+import { UiState } from "../../../types/types";
+import { showModalActionCreator, uiReducer } from "./uiSlice";
 
-describe("Given a uiReducer", () => {
-  describe("When it receives an initial state with an empty modal and 'unknown' action", () => {
-    const unknownAction = {
-      type: "unknownAction",
-      payload: emptyModalMock,
-    };
+const mockUiInitialState: UiState = {
+  modal: {
+    text: "",
+    showModal: false,
+    isError: false,
+  },
+  isLoading: false,
+};
 
-    const currentUiState = emptyModalMock;
+describe("Given a uiReducer showModal", () => {
+  describe("When it receives an empty initial state and a showModal action with text 'something went wrong' and isError at true", () => {
+    test("Then it should return a new state with the received text and isError as true", () => {
+      const expectedUiState = {
+        modal: {
+          text: "something went wrong",
+          showModal: true,
+          isError: true,
+        },
+        isLoading: false,
+      };
+      const expectedActionPayload = {
+        isError: true,
+        text: "something went wrong",
+      };
 
-    const newUiState = uiReducer(currentUiState, unknownAction);
+      const newUiState = uiReducer(
+        mockUiInitialState,
+        showModalActionCreator(expectedActionPayload)
+      );
 
-    expect(newUiState).toStrictEqual(currentUiState);
-  });
-});
-
-describe("When it recieves an initial state and 'openModal' action with a modal with 'register was successful'", () => {
-  test("Then it should return a new state with the modal received", () => {
-    const currentUiState = { modal: "" };
-    const modalText = "register was successful";
-
-    const expectedUiState = { ...currentUiState, modal: modalText };
-
-    const newUiState = uiReducer(
-      currentUiState,
-      openModalActionCreator(modalText)
-    );
-
-    expect(newUiState).toStrictEqual(expectedUiState);
-  });
-});
-
-describe("When it recieves an initial state and 'closeModal' action with a modal with 'register was successful'", () => {
-  test("Then it should return a new state with an empty modal", () => {
-    const currentUiState = { modal: "register was successful" };
-
-    const expectedUiState = { ...currentUiState, modal: "" };
-
-    const newUiState = uiReducer(currentUiState, closeModalActionCreator());
-
-    expect(newUiState).toStrictEqual(expectedUiState);
+      expect(newUiState.modal).toStrictEqual(expectedUiState.modal);
+    });
   });
 });
