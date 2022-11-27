@@ -1,25 +1,55 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { UiState } from "../../../types/types";
+import { ShowModalActionPayload, UiState } from "../../../types/types";
 
-const uiInitialState: UiState = {
-  modal: "",
+const initialUiState: UiState = {
+  modal: {
+    text: "",
+    showModal: false,
+    isError: false,
+  },
+  isLoading: false,
 };
 
 const uiSlice = createSlice({
   name: "ui",
-  initialState: uiInitialState,
+  initialState: initialUiState,
   reducers: {
-    openModal: (previousUi, action: PayloadAction<string>) => ({
-      ...previousUi,
-      modal: action.payload,
+    showModalError: (
+      currentUiState,
+      action: PayloadAction<ShowModalActionPayload>
+    ) => ({
+      ...currentUiState,
+      modal: {
+        text: action.payload.text,
+        isError: action.payload.isError,
+        showModal: true,
+      },
     }),
-    closeModal: (previousUi) => ({ ...previousUi, modal: "" }),
+    hiddenModal: (currentUiState) => ({
+      ...currentUiState,
+      modal: {
+        text: "",
+        showModal: false,
+        isError: false,
+      },
+    }),
+
+    setLoadinTrue: (currentUiState) => ({
+      ...currentUiState,
+      isLoading: true,
+    }),
+    setLoadingFalse: (currentUiState) => ({
+      ...currentUiState,
+      isLoading: false,
+    }),
   },
 });
 
 export const uiReducer = uiSlice.reducer;
 
 export const {
-  openModal: openModalActionCreator,
-  closeModal: closeModalActionCreator,
+  showModalError: showModalActionCreator,
+  hiddenModal: hiddenModalActionCreator,
+  setLoadinTrue: setLoadingTrueActionCreator,
+  setLoadingFalse: setLoadingFalseActionCreator,
 } = uiSlice.actions;
