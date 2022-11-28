@@ -9,6 +9,7 @@ import { BrowserRouter } from "react-router-dom";
 import { userReducer } from "../redux/features/userSlice/userSlice";
 import { uiReducer } from "../redux/features/uiSlice/uiSlice";
 import { mockInitialStore } from "../hooks/mocks/storeMock";
+import GlobalStyle from "../styles/GlobalStyle";
 
 interface ExtendedRenderOptions extends Omit<RenderOptions, "queries"> {
   preloadedState?: PreloadedState<RootState>;
@@ -30,7 +31,10 @@ export const renderWithProviders = (
     return (
       <>
         <BrowserRouter>
-          <Provider store={store}>{children}</Provider>
+          <Provider store={store}>
+            {children}
+            <GlobalStyle />
+          </Provider>
         </BrowserRouter>
       </>
     );
