@@ -8,6 +8,7 @@ import { store, RootState } from "../redux/store";
 import { BrowserRouter } from "react-router-dom";
 import { userReducer } from "../redux/features/userSlice/userSlice";
 import { uiReducer } from "../redux/features/uiSlice/uiSlice";
+import { mockInitialStore } from "../hooks/mocks/storeMock";
 
 interface ExtendedRenderOptions extends Omit<RenderOptions, "queries"> {
   preloadedState?: PreloadedState<RootState>;
@@ -36,3 +37,16 @@ export const renderWithProviders = (
   };
   return { store, ...render(ui, { wrapper: Wrapper, ...renderOptions }) };
 };
+
+interface ProviderWrapperProps {
+  children: JSX.Element | JSX.Element[];
+}
+const ProviderWrapper = ({ children }: ProviderWrapperProps) => {
+  return (
+    <BrowserRouter>
+      <Provider store={mockInitialStore}>{children}</Provider>
+    </BrowserRouter>
+  );
+};
+
+export default ProviderWrapper;
