@@ -1,5 +1,11 @@
 import { UiState } from "../../../types/types";
-import { showModalActionCreator, uiReducer } from "./uiSlice";
+import {
+  hiddenModalActionCreator,
+  setLoadingFalseActionCreator,
+  setLoadingTrueActionCreator,
+  showModalActionCreator,
+  uiReducer,
+} from "./uiSlice";
 
 const mockUiInitialState: UiState = {
   modal: {
@@ -32,6 +38,63 @@ describe("Given a uiReducer showModal", () => {
       );
 
       expect(newUiState.modal).toStrictEqual(expectedUiState.modal);
+    });
+  });
+});
+
+describe("Given a uiReducer hiddenModal", () => {
+  describe("When it's invoked when there's a state with showModal is true", () => {
+    test("Then it should return a copy of the initial state and showModalError with showModal: false", () => {
+      const expectedUiState = {
+        modal: {
+          isError: false,
+          text: "",
+          showModal: false,
+        },
+        isLoading: false,
+      };
+
+      const newUiState = uiReducer(
+        mockUiInitialState,
+        hiddenModalActionCreator()
+      );
+
+      expect(newUiState.modal).toStrictEqual(expectedUiState.modal);
+    });
+  });
+});
+
+describe("Given a uiReducer setLoadingTrue", () => {
+  describe("When it is invoked it receives the initial ui state mockUiState with isLoading", () => {
+    test("Then it should return a copy of the initial state with setLoadingTrue and isLoading: true", () => {
+      const expectedUiState = {
+        ...mockUiInitialState,
+        isLoading: true,
+      };
+
+      const newUiState = uiReducer(
+        mockUiInitialState,
+        setLoadingTrueActionCreator()
+      );
+
+      expect(newUiState).toStrictEqual(expectedUiState);
+    });
+  });
+});
+
+describe("Given a uiReducer setLoadingFalse", () => {
+  describe("When it is invoked it receives the initial ui state mockUiState with isLoading", () => {
+    test("Then it shouldreturn a copy of the initial state with setoadinfFalse and isLoading: false", () => {
+      const expectedUiState = {
+        ...mockUiInitialState,
+        isLoading: false,
+      };
+      const newUiState = uiReducer(
+        mockUiInitialState,
+        setLoadingFalseActionCreator()
+      );
+
+      expect(newUiState).toStrictEqual(expectedUiState);
     });
   });
 });
