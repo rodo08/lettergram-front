@@ -14,8 +14,7 @@ const ModalStyled = styled.div`
     font-family: "Roboto";
     margin: 0 auto;
     padding: 10px 18px 144px 10px;
-    background-color: ${mainStyleColors.modalSuccessColorBackground};
-    border: solid 2px ${mainStyleColors.strongGreen};
+    border: solid 2px ${mainStyleColors.primaryColor};
   }
 
   svg {
@@ -26,6 +25,21 @@ const ModalStyled = styled.div`
     width: 40px;
     aspect-ratio: 1;
     cursor: pointer;
+  }
+
+  .success {
+    .modal__close {
+      margin-left: 10px;
+    }
+    background-color: ${mainStyleColors.modalSuccessColorBackground};
+  }
+
+  .error {
+    .modal__close {
+      margin-left: 60px;
+      background-color: ${mainStyleColors.modalErrorColorBackground};
+    }
+    background-color: ${mainStyleColors.modalErrorColorBackground};
   }
 `;
 

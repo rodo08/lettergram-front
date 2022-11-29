@@ -24,6 +24,7 @@ export const RegisterFormStyled = styled.div`
   .register-form__bottom {
     padding-bottom: 30px;
     text-decoration: none;
+    color: ${mainStyleColors.highlightColor};
   }
 
   .register-form__upper-text {

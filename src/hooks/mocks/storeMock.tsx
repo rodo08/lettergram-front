@@ -12,7 +12,7 @@ const initialUiState: UiState = {
   },
   isLoading: false,
 };
-const initialState: UserState = {
+export const initialState: UserState = {
   id: "",
   token: "",
   username: "",

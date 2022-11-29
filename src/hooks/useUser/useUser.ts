@@ -22,10 +22,20 @@ const useUser = () => {
             text: `Register completed! welcome to lettergram!`,
           })
         );
+      } else {
+        dispatch(
+          showModalActionCreator({
+            isError: true,
+            text: "It's not possible to register",
+          })
+        );
       }
     } catch (error: unknown) {
-      throw new Error(
-        `It's not possible to register: ${(error as Error).message}`
+      dispatch(
+        showModalActionCreator({
+          isError: true,
+          text: "It's not possible to register",
+        })
       );
     }
   };

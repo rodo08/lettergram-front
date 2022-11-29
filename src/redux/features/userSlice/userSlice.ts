@@ -1,7 +1,7 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { User, UserState } from "../../../types/types";
 
-const userInitialState: UserState = {
+export const userInitialState: UserState = {
   id: "",
   username: "",
   token: "",

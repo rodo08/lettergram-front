@@ -1,6 +1,8 @@
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { initialState } from "../../hooks/mocks/storeMock";
 import { hiddenModalActionCreator } from "../../redux/features/uiSlice/uiSlice";
+import { store } from "../../redux/store";
 import { renderWithProviders } from "../../test-utils/renderWithProvider";
 import Modal from "./Modal";
 
@@ -13,9 +15,7 @@ jest.mock("react-redux", () => ({
 describe("Given a Modal component", () => {
   describe("When it's rendered with the text:'Register completed! welcome to lettergram!', and an image with a close action", () => {
     test("Then it should call dispatch with its action hiddenModalActionCreator", async () => {
-      const expectedModalTitle = "Register completed! welcome to lettergram!";
-
-      renderWithProviders(<Modal text={expectedModalTitle} isError={false} />);
+      renderWithProviders(<Modal />, { store });
 
       const closeWindowIcon = screen.queryByLabelText("Close modal info");
 
@@ -24,6 +24,30 @@ describe("Given a Modal component", () => {
       expect(closeWindowIcon).toBeInTheDocument();
 
       expect(mockDispatch).toHaveBeenCalledWith(hiddenModalActionCreator());
+    });
+
+    describe("When its rendered and receives a text: 'It's not possible to register'", () => {
+      test("Then it should show the text: 'It's not possible to register' in the screen", async () => {
+        const modalText = "It's not possible to register' in the screen";
+
+        renderWithProviders(<Modal />, {
+          preloadedState: {
+            ui: {
+              modal: {
+                text: modalText,
+                isError: true,
+                showModal: false,
+              },
+              isLoading: false,
+            },
+            user: initialState,
+          },
+        });
+
+        const modalMessage = screen.getByText(modalText);
+
+        expect(modalMessage).toBeInTheDocument();
+      });
     });
   });
 });
