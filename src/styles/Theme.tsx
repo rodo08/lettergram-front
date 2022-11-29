@@ -4,6 +4,7 @@ const mainStyleColors = {
   backgroundColor: "#fffeea",
   highlightColor: "#fe675d",
   strongGreen: "#1a9026",
+  strongRed: "#ff0000",
   modalErrorColorBackground: "#ffe4e4",
   modalSuccessColorBackground: "#e4ffe7",
   clearBackground: "#fff;",

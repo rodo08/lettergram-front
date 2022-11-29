@@ -12,7 +12,7 @@ const App = () => {
     <>
       <div className="app">
         <Header />
-        {showModal && <Modal text={""} isError={false} />}
+        {showModal && <Modal />}
         <RegisterForm />
       </div>
     </>

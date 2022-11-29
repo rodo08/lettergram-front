@@ -1,5 +1,9 @@
 import { UserState } from "../../../types/types";
-import { loginUserActionCreator, userReducer } from "./userSlice";
+import {
+  loginUserActionCreator,
+  userInitialState,
+  userReducer,
+} from "./userSlice";
 
 describe("Given an userReducer", () => {
   describe("When it receives its initial state and a new user with a login action", () => {
@@ -19,6 +23,18 @@ describe("Given an userReducer", () => {
       const newState = userReducer(newUser, loginUserActionCreator(newUser));
 
       expect(newState).toStrictEqual(expectedState);
+    });
+  });
+
+  describe("When it receives an initial state and an unknown action", () => {
+    test("Then it should return a copy of the initial state", () => {
+      const unknownAction = {
+        type: "unknown",
+      };
+
+      const newState = userReducer(userInitialState, unknownAction);
+
+      expect(newState).toStrictEqual(userInitialState);
     });
   });
 });
