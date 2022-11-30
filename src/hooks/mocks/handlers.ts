@@ -13,6 +13,21 @@ const handlers = [
 
     return res(ctx.status(201), ctx.json({}));
   }),
+
+  rest.get(`${url}/letters`, (req, res, ctx) => {
+    return res(
+      ctx.status(200),
+      ctx.json([
+        {
+          id: "",
+          title: "",
+          description: "",
+          image: "",
+          location: "",
+        },
+      ])
+    );
+  }),
 ];
 
 export default handlers;

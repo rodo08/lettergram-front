@@ -16,7 +16,7 @@ const useLetter = () => {
   const loadLetters = useCallback(async () => {
     try {
       dispatch(setLoadingTrueActionCreator());
-      const response = await axios.get(`${urlApi}/posts`, {
+      const response = await axios.get(`${urlApi}/letters`, {
         headers: {
           Authorization: "Bearer " + token,
         },
