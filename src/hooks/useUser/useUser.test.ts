@@ -3,8 +3,8 @@ import ProviderWrapper from "../../test-utils/renderWithProvider";
 import { mockInitialStore } from "../mocks/storeMock";
 import { showModalActionCreator } from "../../redux/features/uiSlice/uiSlice";
 import { JwtCustomPayload, UserRegisterData } from "../../types/types";
-import useUser from "./useUser";
 import { act } from "react-dom/test-utils";
+import useUser from "./useUser";
 
 jest.mock("jwt-decode", () => {
   return () =>
