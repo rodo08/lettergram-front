@@ -1,3 +1,4 @@
+import axios from "axios";
 import { showModalActionCreator } from "../../redux/features/uiSlice/uiSlice";
 import { useAppDispatch } from "../../redux/hooks";
 import { UserRegisterData } from "../../types/types";
@@ -8,13 +9,7 @@ const useUser = () => {
 
   const registerUser = async (userData: UserRegisterData) => {
     try {
-      const responseData = await fetch(`${url}/users/signup`, {
-        method: "POST",
-        body: JSON.stringify(userData),
-        headers: {
-          "Content-type": "application/json; charset=UTF-8",
-        },
-      });
+      const responseData = await axios.post(`${url}/users/signup`, userData);
       if (responseData.status === 201) {
         dispatch(
           showModalActionCreator({
@@ -30,14 +25,7 @@ const useUser = () => {
           })
         );
       }
-    } catch (error: unknown) {
-      dispatch(
-        showModalActionCreator({
-          isError: true,
-          text: "It's not possible to register",
-        })
-      );
-    }
+    } catch (error: unknown) {}
   };
 
   return { registerUser };
