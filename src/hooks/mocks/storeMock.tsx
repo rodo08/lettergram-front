@@ -6,7 +6,7 @@ import { store } from "../../redux/store";
 import { lettersReducer } from "../../redux/features/letterSlice/letterSlice";
 import { LettersState } from "../../types/letterTypes";
 
-const initialUiState: UiState = {
+export const initialUiState: UiState = {
   modal: {
     text: "",
     showModal: false,
