@@ -11,7 +11,7 @@ const LetterCardList = ({ letters }: LetterCardListProps): JSX.Element => {
   return (
     <>
       <LetterCardListStyled>
-        <h2>
+        <h2 aria-label="my letters">
           my <span>letters</span>.
         </h2>
 
