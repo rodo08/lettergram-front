@@ -10,6 +10,7 @@ import { userReducer } from "../redux/features/userSlice/userSlice";
 import { uiReducer } from "../redux/features/uiSlice/uiSlice";
 import { mockInitialStore } from "../hooks/mocks/storeMock";
 import GlobalStyle from "../styles/GlobalStyle";
+import { lettersReducer } from "../redux/features/letterSlice/letterSlice";
 
 interface ExtendedRenderOptions extends Omit<RenderOptions, "queries"> {
   preloadedState?: PreloadedState<RootState>;
@@ -21,7 +22,7 @@ export const renderWithProviders = (
   {
     preloadedState,
     store = configureStore({
-      reducer: { user: userReducer, ui: uiReducer },
+      reducer: { user: userReducer, ui: uiReducer, letters: lettersReducer },
       preloadedState,
     }),
     ...renderOptions

@@ -1,0 +1,46 @@
+import styled from "styled-components";
+import mainStyleColors from "../../styles/Theme";
+
+const LetterCardListStyled = styled.div`
+  padding-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 236px;
+  margin-top: 48px;
+  align-items: flex-start;
+  margin: 0 auto;
+
+  img {
+    width: 177px;
+    height: 106px;
+  }
+
+  button {
+    width: 50px;
+    height: 36px;
+    padding-top: 5px;
+    background-color: ${mainStyleColors.highlightColor};
+    border: none;
+  }
+
+  .letter-card-list__texts {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .letter-card-list__wrap {
+    display: flex;
+    flex-direction: row;
+  }
+
+  .letter-card-list__buttons {
+    padding-left: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+`;
+
+export default LetterCardListStyled;

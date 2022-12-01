@@ -3,6 +3,8 @@ import { configureStore } from "@reduxjs/toolkit";
 import { uiReducer } from "../../redux/features/uiSlice/uiSlice";
 import { userReducer } from "../../redux/features/userSlice/userSlice";
 import { store } from "../../redux/store";
+import { lettersReducer } from "../../redux/features/letterSlice/letterSlice";
+import { LettersState } from "../../types/letterTypes";
 
 const initialUiState: UiState = {
   modal: {
@@ -19,14 +21,20 @@ export const initialState: UserState = {
   isLogged: false,
 };
 
+export const initialLettersState: LettersState = {
+  letters: [],
+};
+
 export const mockInitialStore: typeof store = configureStore({
   reducer: {
     ui: uiReducer,
     user: userReducer,
+    letters: lettersReducer,
   },
 
   preloadedState: {
     ui: initialUiState,
     user: initialState,
+    letters: initialLettersState,
   },
 });

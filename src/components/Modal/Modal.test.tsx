@@ -1,6 +1,6 @@
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { initialState } from "../../hooks/mocks/storeMock";
+import { initialLettersState, initialState } from "../../hooks/mocks/storeMock";
 import { hiddenModalActionCreator } from "../../redux/features/uiSlice/uiSlice";
 import { store } from "../../redux/store";
 import { renderWithProviders } from "../../test-utils/renderWithProvider";
@@ -41,6 +41,7 @@ describe("Given a Modal component", () => {
               isLoading: false,
             },
             user: initialState,
+            letters: initialLettersState,
           },
         });
 
