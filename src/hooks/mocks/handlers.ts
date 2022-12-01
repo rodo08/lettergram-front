@@ -14,7 +14,7 @@ const handlers = [
     return res(ctx.status(201), ctx.json({}));
   }),
 
-  rest.get(`${url}/letters`, (req, res, ctx) => {
+  rest.get(`${url}/letters/list`, (req, res, ctx) => {
     return res(
       ctx.status(200),
       ctx.json([

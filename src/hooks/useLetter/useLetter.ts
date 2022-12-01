@@ -7,6 +7,7 @@ import {
   showModalActionCreator,
 } from "../../redux/features/uiSlice/uiSlice";
 import { useAppDispatch } from "../../redux/hooks";
+import { Letter } from "../../types/letterTypes";
 
 const useLetter = () => {
   const urlApi = process.env.REACT_APP_API_URL;
@@ -16,20 +17,23 @@ const useLetter = () => {
   const loadLetters = useCallback(async () => {
     try {
       dispatch(setLoadingTrueActionCreator());
-      const response = await axios.get(`${urlApi}/letters`, {
-        headers: {
-          Authorization: "Bearer " + token,
-        },
-      });
+      const response = await axios.get<{ letters: Letter[] }>(
+        `${urlApi}/letters/list`,
+        {
+          headers: {
+            Authorization: "Bearer " + token,
+          },
+        }
+      );
 
       const apiResponse = response.data;
 
-      dispatch(loadLettersActionCreator(apiResponse));
+      dispatch(loadLettersActionCreator(apiResponse.letters));
     } catch (error: unknown) {
       dispatch(
         showModalActionCreator({
           isError: true,
-          text: "No hay ningun post disponible",
+          text: "There's no letters available",
         })
       );
     } finally {
