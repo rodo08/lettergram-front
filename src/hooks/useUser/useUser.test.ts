@@ -53,6 +53,11 @@ describe("Given the custom hook useUser", () => {
 
   describe("when its method registerUser is invoked with username 'rodrigo', which already in the database", () => {
     test("Then it should call dispatch function showModalActionCreator with isError as true and the text: 'user already exists'", async () => {
+      const expectedActionCalled = showModalActionCreator({
+        isError: true,
+        text: "It's not possible to register",
+      });
+
       const {
         result: { current },
       } = renderHook(() => useUser(), {
@@ -70,7 +75,7 @@ describe("Given the custom hook useUser", () => {
       });
 
       await waitFor(() => {
-        expect(spyDispatch).toHaveBeenCalled();
+        expect(spyDispatch).toHaveBeenCalledWith(expectedActionCalled);
       });
     });
   });
