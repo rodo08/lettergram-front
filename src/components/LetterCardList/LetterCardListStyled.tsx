@@ -11,6 +11,14 @@ const LetterCardListStyled = styled.div`
   align-items: flex-start;
   margin: 0 auto;
 
+  h2 {
+    padding-bottom: 42px;
+  }
+
+  h3 {
+    padding-bottom: 16px;
+  }
+
   img {
     width: 177px;
     height: 106px;
@@ -24,6 +32,10 @@ const LetterCardListStyled = styled.div`
     border: none;
   }
 
+  span {
+    color: ${mainStyleColors.highlightColor};
+  }
+
   .letter-card-list__texts {
     display: flex;
     flex-direction: column;
@@ -33,6 +45,7 @@ const LetterCardListStyled = styled.div`
   .letter-card-list__wrap {
     display: flex;
     flex-direction: row;
+    padding-bottom: 34px;
   }
 
   .letter-card-list__buttons {

@@ -12,7 +12,7 @@ const mockList = {
 
     {
       id: "6388c0b82557ea987e2dbcdd",
-      title: "vancity",
+      title: "Vancity",
       image:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Concord_Pacific_Master_Plan_Area.jpg/1280px-Concord_Pacific_Master_Plan_Area.jpg",
       description:
