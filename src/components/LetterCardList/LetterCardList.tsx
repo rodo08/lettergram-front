@@ -2,12 +2,19 @@ import { ReactComponent as Edit } from "../../images/edit-01.svg";
 import { ReactComponent as Delete } from "../../images/delete-01.svg";
 import LetterCardListStyled from "./LetterCardListStyled";
 import { Letter } from "../../types/letterTypes";
+import useLetter from "../../hooks/useLetter/useLetter";
+import { useEffect } from "react";
 
 interface LetterCardListProps {
   letters: Letter[];
 }
 
 const LetterCardList = ({ letters }: LetterCardListProps): JSX.Element => {
+  const { loadLetters } = useLetter();
+
+  useEffect(() => {
+    loadLetters();
+  }, [loadLetters]);
   return (
     <>
       <LetterCardListStyled>
