@@ -11,10 +11,21 @@ const letterSlice = createSlice({
   reducers: {
     loadLetters: (currentState, action: PayloadAction<Letter[]>) => ({
       ...currentState,
-      letters: action.payload,
+      letters: [...action.payload],
+    }),
+
+    deleteLetters: (currentState, action: PayloadAction<string>) => ({
+      ...currentState,
+      letters: currentState.letters.filter(
+        (letter) => letter.id !== action.payload
+      ),
     }),
   },
 });
 
-export const { loadLetters: loadLettersActionCreator } = letterSlice.actions;
+export const {
+  loadLetters: loadLettersActionCreator,
+  deleteLetters: deleteLettersActionCreator,
+} = letterSlice.actions;
+
 export const lettersReducer = letterSlice.reducer;

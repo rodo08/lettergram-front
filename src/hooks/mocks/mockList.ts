@@ -1,4 +1,6 @@
-const mockList = {
+import { LettersState } from "../../types/letterTypes";
+
+const mockList: LettersState = {
   letters: [
     {
       id: "6385cd4f2557ea987e2dbcd7",
