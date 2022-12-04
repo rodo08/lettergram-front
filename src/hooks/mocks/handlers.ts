@@ -1,4 +1,5 @@
 import { rest } from "msw";
+import mockList from "./mockList";
 
 const url = process.env.REACT_APP_API_URL;
 
