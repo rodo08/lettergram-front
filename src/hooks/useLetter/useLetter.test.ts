@@ -1,7 +1,11 @@
 import { renderHook } from "@testing-library/react";
 import axios from "axios";
-import { setLoadingTrueActionCreator } from "../../redux/features/uiSlice/uiSlice";
+import {
+  setLoadingTrueActionCreator,
+  showModalActionCreator,
+} from "../../redux/features/uiSlice/uiSlice";
 import ProviderWrapper from "../../test-utils/renderWithProvider";
+import mockList from "../mocks/mockList";
 import { mockInitialStore } from "../mocks/storeMock";
 import useLetter from "./useLetter";
 
@@ -45,5 +49,45 @@ describe("Given a custom hook useLetter", () => {
 
       expect(spyDispatch).toHaveBeenCalledWith(setLoadingTrueActionCreator());
     });
+  });
+});
+
+describe("When its method deleteLEtter is invoked with an id", () => {
+  test("Then dispatch should be called", async () => {
+    const {
+      result: {
+        current: { deleteLetters },
+      },
+    } = renderHook(() => useLetter(), {
+      wrapper: ProviderWrapper,
+    });
+
+    const id = "6388c3df08d4c054bd2e59e9";
+
+    await deleteLetters(id);
+
+    expect(spyDispatch).toBeCalled();
+  });
+});
+
+describe("When it's method deleteLetter is invoked and requests not delete letter", () => {
+  test("Then it should invoke dispatch with showModalActionCreator with an error", async () => {
+    const {
+      result: {
+        current: { deleteLetters },
+      },
+    } = renderHook(() => useLetter(), {
+      wrapper: ProviderWrapper,
+    });
+
+    const { id: letterIdExpected } = mockList.letters[0];
+    await deleteLetters(letterIdExpected as string);
+
+    expect(spyDispatch).toHaveBeenCalledWith(
+      showModalActionCreator({
+        isError: true,
+        text: "we couldn't delete any letter",
+      })
+    );
   });
 });
