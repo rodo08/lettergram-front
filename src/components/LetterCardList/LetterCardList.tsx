@@ -6,6 +6,8 @@ import { useEffect } from "react";
 import { useAppSelector } from "../../redux/hooks";
 
 const LetterCardList = (): JSX.Element => {
+  const { deleteLetters } = useLetter();
+
   const { letters } = useAppSelector((state) => state.letters);
   const { loadLetters } = useLetter();
 
@@ -29,7 +31,7 @@ const LetterCardList = (): JSX.Element => {
               <button>
                 <Edit width="22" />
               </button>
-              <button>
+              <button onClick={() => deleteLetters(letter.id)}>
                 <Delete width="22" />
               </button>
             </div>
