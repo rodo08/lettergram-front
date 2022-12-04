@@ -1,6 +1,5 @@
 import axios from "axios";
 import { useCallback } from "react";
-import { isError } from "util";
 import {
   deleteLettersActionCreator,
   loadLettersActionCreator,
