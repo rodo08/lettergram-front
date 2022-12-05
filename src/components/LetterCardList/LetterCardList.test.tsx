@@ -1,4 +1,4 @@
-import { act, screen, waitFor } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import mockList from "../../hooks/mocks/mockList";
 import { initialState, initialUiState } from "../../hooks/mocks/storeMock";
