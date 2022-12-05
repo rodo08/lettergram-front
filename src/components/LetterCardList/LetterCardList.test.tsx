@@ -4,6 +4,15 @@ import mockList from "../../hooks/mocks/mockList";
 import { initialState, initialUiState } from "../../hooks/mocks/storeMock";
 import { renderWithProviders } from "../../test-utils/renderWithProvider";
 import LetterCardList from "./LetterCardList";
+import {} from "../../hooks/useLetter/useLetter";
+
+const mockDeleteLetter = jest.fn();
+const mockLoadLetters = jest.fn();
+
+jest.mock("../../hooks/useLetter/useLetter", () => () => ({
+  deleteLetters: mockDeleteLetter,
+  loadLetters: mockLoadLetters,
+}));
 
 describe("Given a LetterCardList", () => {
   describe("When it is rendered", () => {
@@ -26,7 +35,6 @@ describe("Given a LetterCardList", () => {
 describe("And when it's delete button is clicked", () => {
   test("Then deleLetters should be called", async () => {
     const labelText = "delete button";
-    const mockActionPorEjemplo = jest.fn();
 
     renderWithProviders(<LetterCardList />, {
       preloadedState: {
@@ -39,10 +47,10 @@ describe("And when it's delete button is clicked", () => {
     const button = screen.queryAllByRole("button", {
       name: labelText,
     }) as HTMLButtonElement[];
-    button[0].onclick = mockActionPorEjemplo;
+    button[0].onclick = mockDeleteLetter;
     await userEvent.click(button[0]!);
 
     expect(button[0]).toBeInTheDocument();
-    expect(mockActionPorEjemplo).toHaveBeenCalled();
+    expect(mockDeleteLetter).toHaveBeenCalledWith(mockList.letters[0].id);
   });
 });

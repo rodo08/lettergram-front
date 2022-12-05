@@ -1,5 +1,6 @@
 import { renderHook } from "@testing-library/react";
 import axios from "axios";
+import { deleteLettersActionCreator } from "../../redux/features/letterSlice/letterSlice";
 import {
   setLoadingTrueActionCreator,
   showModalActionCreator,
@@ -65,10 +66,29 @@ describe("When its method deleteLEtter is invoked with an id", () => {
     const id = "6388c3df08d4c054bd2e59e9";
 
     await deleteLetters(id);
-
-    expect(spyDispatch).toBeCalled();
+    expect(spyDispatch).toHaveBeenNthCalledWith(
+      1,
+      deleteLettersActionCreator(id)
+    );
+    expect(spyDispatch).toHaveBeenNthCalledWith(
+      2,
+      showModalActionCreator({
+        isError: false,
+        text: "your letter has been deleted",
+      })
+    );
   });
 });
+
+/* Object {
+-   "payload": "6388c3df08d4c054bd2e59e9",
+-   "type": "Letter/deleteLetters",
++   "payload": Object {
++     "isError": true,
++     "text": "we couldn't delete any letter",
++   },
++   "type": "ui/showModalError",
+  },*/
 
 describe("When it's method deleteLetter is invoked and requests not delete letter", () => {
   test("Then it should invoke dispatch with showModalActionCreator with an error", async () => {

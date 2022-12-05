@@ -11,6 +11,10 @@ const handlers = [
     return res.once(ctx.status(500), ctx.json({}));
   }),
 
+  rest.delete(`${url}/letters/delete/:letterId`, async (req, res, ctx) => {
+    return res.once(ctx.status(200), ctx.json({}));
+  }),
+
   rest.get(`${url}/letters/list`, (req, res, ctx) => {
     return res(
       ctx.status(200),
