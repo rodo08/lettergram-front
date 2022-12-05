@@ -28,10 +28,13 @@ const LetterCardList = (): JSX.Element => {
           <div className="letter-card-list__wrap">
             <img src={letter.image} alt="banff" />
             <div className="letter-card-list__buttons">
-              <button>
+              <button aria-label="edit-button">
                 <Edit width="22" />
               </button>
-              <button onClick={() => deleteLetters(letter.id)}>
+              <button
+                aria-label="delete button"
+                onClick={() => deleteLetters(letter.id)}
+              >
                 <Delete width="22" />
               </button>
             </div>
