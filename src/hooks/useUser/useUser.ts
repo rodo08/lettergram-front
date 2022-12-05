@@ -1,4 +1,5 @@
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 import { showModalActionCreator } from "../../redux/features/uiSlice/uiSlice";
 import { useAppDispatch } from "../../redux/hooks";
 import { UserRegisterData } from "../../types/types";
@@ -6,6 +7,7 @@ import { UserRegisterData } from "../../types/types";
 const useUser = () => {
   const url = process.env.REACT_APP_API_URL!;
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
 
   const registerUser = async (userData: UserRegisterData) => {
     try {
@@ -17,6 +19,8 @@ const useUser = () => {
           text: `Register completed! welcome to lettergram!`,
         })
       );
+
+      navigate("/home");
     } catch (error: unknown) {
       dispatch(
         showModalActionCreator({
