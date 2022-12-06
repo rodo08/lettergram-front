@@ -10,8 +10,8 @@ const App = () => {
   return (
     <>
       <div className="app">
-        <Layout />
         {showModal && <Modal />}
+        <Layout />
       </div>
     </>
   );

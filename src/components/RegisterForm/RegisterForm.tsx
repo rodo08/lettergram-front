@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import useUser from "../../hooks/useUser/useUser";
 import { UserRegisterData } from "../../types/types";
 import Button from "../Button/Button";
@@ -83,10 +84,7 @@ const RegisterForm = (): JSX.Element => {
       </FormStyled>
 
       <span className="register-form__bottom">
-        already registered?{" "}
-        <a className="" href="https:www.google.com">
-          log in!
-        </a>
+        already registered? <Link to={"*"}>Log in!</Link>
       </span>
     </RegisterFormStyled>
   );

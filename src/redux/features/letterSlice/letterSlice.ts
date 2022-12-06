@@ -1,4 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+
 import { Letter, LettersState } from "../../../types/letterTypes";
 
 const initialLettersState: LettersState = {
@@ -20,12 +21,18 @@ const letterSlice = createSlice({
         (letter) => letter.id !== action.payload
       ),
     }),
+
+    createLetter: (initialLettersState, action: PayloadAction<Letter>) => ({
+      ...initialLettersState,
+      letters: [...initialLettersState.letters, action.payload],
+    }),
   },
 });
 
 export const {
   loadLetters: loadLettersActionCreator,
   deleteLetters: deleteLettersActionCreator,
+  createLetter: createLetterActionCreator,
 } = letterSlice.actions;
 
 export const lettersReducer = letterSlice.reducer;
