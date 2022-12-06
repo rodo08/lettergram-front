@@ -4,6 +4,7 @@ import {
   deleteLettersActionCreator,
   loadLettersActionCreator,
 } from "../../redux/features/letterSlice/letterSlice";
+import { useNavigate } from "react-router-dom";
 import {
   setLoadingFalseActionCreator,
   setLoadingTrueActionCreator,
@@ -14,6 +15,7 @@ import { Letter } from "../../types/letterTypes";
 
 const useLetter = () => {
   const urlApi = process.env.REACT_APP_API_URL;
+  const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const token = localStorage.getItem("token");
 
@@ -64,7 +66,29 @@ const useLetter = () => {
     }
   };
 
-  return { loadLetters, deleteLetters };
+  const createLetter = async (letterData: Letter) => {
+    try {
+      await axios.post(`${urlApi}/letters/create`, letterData);
+
+      dispatch(
+        showModalActionCreator({
+          isError: false,
+          text: "New Letter created!",
+        })
+      );
+
+      navigate("/home");
+    } catch {
+      dispatch(
+        showModalActionCreator({
+          isError: true,
+          text: "there's something wrong with the letter",
+        })
+      );
+    }
+  };
+
+  return { loadLetters, deleteLetters, createLetter };
 };
 
 export default useLetter;

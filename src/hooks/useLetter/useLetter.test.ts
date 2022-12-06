@@ -6,6 +6,9 @@ import {
   showModalActionCreator,
 } from "../../redux/features/uiSlice/uiSlice";
 import ProviderWrapper from "../../test-utils/renderWithProvider";
+import { Letter } from "../../types/letterTypes";
+import { ShowModalActionPayload } from "../../types/types";
+import mockCreateLetter from "../mocks/mockCreateLetter";
 import mockList from "../mocks/mockList";
 import { mockInitialStore } from "../mocks/storeMock";
 import useLetter from "./useLetter";
@@ -15,6 +18,9 @@ beforeEach(() => {
 });
 
 const spyDispatch = jest.spyOn(mockInitialStore, "dispatch");
+afterEach(() => {
+  jest.clearAllMocks();
+});
 
 describe("Given the custom hook useLetter", () => {
   describe("When it's method loadLetter is invoked", () => {
@@ -80,16 +86,6 @@ describe("When its method deleteLEtter is invoked with an id", () => {
   });
 });
 
-/* Object {
--   "payload": "6388c3df08d4c054bd2e59e9",
--   "type": "Letter/deleteLetters",
-+   "payload": Object {
-+     "isError": true,
-+     "text": "we couldn't delete any letter",
-+   },
-+   "type": "ui/showModalError",
-  },*/
-
 describe("When it's method deleteLetter is invoked and requests not delete letter", () => {
   test("Then it should invoke dispatch with showModalActionCreator with an error", async () => {
     const {
@@ -109,5 +105,56 @@ describe("When it's method deleteLetter is invoked and requests not delete lette
         text: "we couldn't delete any letter",
       })
     );
+  });
+});
+
+describe("When it's createLetter method is invoked with correct requirements", () => {
+  test("Then it should call dispach with a modal with the text 'New Letter created!'", async () => {
+    const {
+      result: {
+        current: { createLetter },
+      },
+    } = renderHook(() => useLetter(), {
+      wrapper: ProviderWrapper,
+    });
+    const newLetter = mockCreateLetter;
+    const modalPayload: ShowModalActionPayload = {
+      isError: false,
+      text: "New Letter created!",
+    };
+    await createLetter(newLetter);
+    expect(spyDispatch).toHaveBeenCalledWith(
+      showModalActionCreator(modalPayload)
+    );
+  });
+});
+
+describe("When it's createLetter method is invoked with incorrect requirements", () => {
+  test("Then it should call dispach with a modal with the text 'there's something wrong with the letter'", async () => {
+    const {
+      result: {
+        current: { createLetter },
+      },
+    } = renderHook(() => useLetter(), { wrapper: ProviderWrapper });
+
+    const letter: Letter = {
+      id: "6385cd4f2557ea987e2dbcd7",
+      title: "First letter",
+      description:
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+      image:
+        "https://m1.paperblog.com/i/647/6472849/banff-springs-hotel-hotel-lujo-el-parque-naci-L-MZt6ft.jpeg",
+      location: "Banff, Alberta. Canada",
+    };
+
+    axios.post = jest.fn().mockRejectedValue(new Error());
+    await createLetter(letter);
+
+    const modalPayload = showModalActionCreator({
+      isError: true,
+      text: "there's something wrong with the letter",
+    });
+
+    expect(spyDispatch).toHaveBeenCalledWith(modalPayload);
   });
 });

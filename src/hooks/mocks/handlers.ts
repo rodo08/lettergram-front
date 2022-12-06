@@ -15,6 +15,10 @@ const handlers = [
     return res.once(ctx.status(200), ctx.json({}));
   }),
 
+  rest.post(`${url}/letters/create`, async (req, res, ctx) => {
+    return res.once(ctx.status(200), ctx.json({}));
+  }),
+
   rest.get(`${url}/letters/list`, (req, res, ctx) => {
     return res(
       ctx.status(200),
