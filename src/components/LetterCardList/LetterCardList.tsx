@@ -4,6 +4,7 @@ import LetterCardListStyled from "./LetterCardListStyled";
 import useLetter from "../../hooks/useLetter/useLetter";
 import { useEffect } from "react";
 import { useAppSelector } from "../../redux/hooks";
+import { Link } from "react-router-dom";
 
 const LetterCardList = (): JSX.Element => {
   const { deleteLetters } = useLetter();
@@ -19,6 +20,9 @@ const LetterCardList = (): JSX.Element => {
       <h2 aria-label="my letters">
         my <span>letters</span>.
       </h2>
+      <div className="home-link">
+        <span>all done?</span> <Link to={"/home"}>go to create page.</Link>
+      </div>
 
       {letters.map((letter) => (
         <div key={letter.id}>
