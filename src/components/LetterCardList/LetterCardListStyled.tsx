@@ -12,7 +12,7 @@ const LetterCardListStyled = styled.div`
   margin: 0 auto;
 
   h2 {
-    padding-bottom: 42px;
+    padding-bottom: 15px;
   }
 
   h3 {
@@ -53,6 +53,18 @@ const LetterCardListStyled = styled.div`
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+  }
+
+  .home-link {
+    text-align: center;
+    color: ${mainStyleColors.primaryColor};
+    padding-bottom: 40px;
+
+    & a {
+      text-decoration: none;
+      font-weight: bold;
+      color: ${mainStyleColors.primaryColor};
+    }
   }
 `;
 
