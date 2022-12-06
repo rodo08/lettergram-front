@@ -11,7 +11,7 @@ import {
   showModalActionCreator,
 } from "../../redux/features/uiSlice/uiSlice";
 import { useAppDispatch } from "../../redux/hooks";
-import { Letter } from "../../types/letterTypes";
+import { Letter, LetterCreate } from "../../types/letterTypes";
 
 const useLetter = () => {
   const urlApi = process.env.REACT_APP_API_URL;
@@ -66,7 +66,7 @@ const useLetter = () => {
     }
   };
 
-  const createLetter = async (letterData: Letter) => {
+  const createLetter = async (letterData: LetterCreate) => {
     try {
       await axios.post(`${urlApi}/letters/create`, letterData);
 
@@ -77,7 +77,7 @@ const useLetter = () => {
         })
       );
 
-      navigate("/home");
+      navigate("/letter-list");
     } catch {
       dispatch(
         showModalActionCreator({

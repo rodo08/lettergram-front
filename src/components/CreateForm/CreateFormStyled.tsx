@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import mainStyleColors from "../../styles/Theme";
 
-const CreateFormStyled = styled.div`
+const CreateFormStyled = styled.form`
   display: flex;
   flex-direction: column;
   align-items: center;
