@@ -14,7 +14,7 @@ const NotFoundPage = () => {
         </p>
       </div>
       <div className="home-link">
-        <span>what next?</span> <Link to={"/"}>go to main page.</Link>
+        <span>what next?</span> <Link to={"/home"}>go to create page.</Link>
       </div>
     </NotFoundStyled>
   );
