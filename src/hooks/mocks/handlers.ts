@@ -1,8 +1,12 @@
 import { rest } from "msw";
+import mockCreateLetter from "./mockCreateLetter";
 
 const url = process.env.REACT_APP_API_URL;
 
 const handlers = [
+  rest.get(`${url}/letters/letter/${mockCreateLetter.id}`, (req, res, ctx) => {
+    return res.once(ctx.status(200), ctx.json(mockCreateLetter));
+  }),
   rest.post(`${url}/users/signup`, async (req, res, ctx) => {
     return res.once(ctx.status(201), ctx.json({}));
   }),

@@ -7,6 +7,7 @@ export interface Letter {
 }
 
 export interface LettersState {
+  currentLetter: Letter;
   letters: Letter[];
 }
 

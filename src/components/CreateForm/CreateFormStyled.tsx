@@ -23,6 +23,9 @@ const CreateFormStyled = styled.form`
       text-decoration: none;
       font-weight: bold;
       color: ${mainStyleColors.primaryColor};
+      :hover {
+        color: ${mainStyleColors.highlightColor};
+      }
     }
   }
 

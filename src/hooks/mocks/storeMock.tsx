@@ -4,7 +4,7 @@ import { uiReducer } from "../../redux/features/uiSlice/uiSlice";
 import { userReducer } from "../../redux/features/userSlice/userSlice";
 import { store } from "../../redux/store";
 import { lettersReducer } from "../../redux/features/letterSlice/letterSlice";
-import { LettersState } from "../../types/letterTypes";
+import { Letter, LettersState } from "../../types/letterTypes";
 
 export const initialUiState: UiState = {
   modal: {
@@ -23,6 +23,7 @@ export const initialState: UserState = {
 
 export const initialLettersState: LettersState = {
   letters: [],
+  currentLetter: {} as Letter,
 };
 
 export const mockInitialStore: typeof store = configureStore({
