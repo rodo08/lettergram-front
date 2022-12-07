@@ -6,13 +6,13 @@ const LetterCardListStyled = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 236px;
+  width: 300px;
   margin-top: 48px;
   align-items: flex-start;
   margin: 0 auto;
 
   h2 {
-    padding-bottom: 15px;
+    padding-bottom: 16px;
   }
 
   h3 {
@@ -20,8 +20,8 @@ const LetterCardListStyled = styled.div`
   }
 
   img {
-    width: 177px;
-    height: 106px;
+    object-fit: cover;
+    border: 2px solid ${mainStyleColors.primaryColor};
   }
 
   button {

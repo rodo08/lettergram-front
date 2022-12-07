@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import useUser from "../../hooks/useUser/useUser";
 import { UserRegisterData } from "../../types/types";
 import Button from "../Button/Button";
@@ -52,6 +51,7 @@ const RegisterForm = (): JSX.Element => {
         <div className="register-form__form-stroke">
           <label htmlFor="username">username</label>
           <input
+            minLength={6}
             type="text"
             autoComplete="off"
             id="username"
@@ -60,6 +60,7 @@ const RegisterForm = (): JSX.Element => {
           />
           <label htmlFor="password">password</label>
           <input
+            minLength={6}
             type="password"
             autoComplete="off"
             id="password"
@@ -84,7 +85,7 @@ const RegisterForm = (): JSX.Element => {
       </FormStyled>
 
       <span className="register-form__bottom">
-        already registered? <Link to={"*"}>Log in!</Link>
+        already registered? <span className="link">Log in!</span>
       </span>
     </RegisterFormStyled>
   );

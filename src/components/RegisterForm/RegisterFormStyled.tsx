@@ -34,7 +34,7 @@ export const RegisterFormStyled = styled.div`
     padding-bottom: 20px;
   }
 
-  a {
+  .link {
     font-weight: bold;
     text-decoration: none;
     color: ${mainStyleColors.primaryColor};
