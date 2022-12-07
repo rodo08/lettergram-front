@@ -2,12 +2,19 @@ import styled from "styled-components";
 import mainStyleColors from "../../styles/Theme";
 
 const ModalStyled = styled.div`
-  display: flex;
-  justify-content: center;
-  margin-top: 48px;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  position: fixed;
 
   div {
+    display: flex;
     position: absolute;
+    flex-direction: column;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     font-size: 32px;
     font-weight: bolder;
     width: 236px;
@@ -20,10 +27,10 @@ const ModalStyled = styled.div`
   svg {
     background-color: ${mainStyleColors.modalSuccessColorBackground};
     position: absolute;
-    margin-top: 140px;
-    margin-left: 5px;
     width: 40px;
     aspect-ratio: 1;
+    left: 170;
+    top: 188px;
     cursor: pointer;
   }
 

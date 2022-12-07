@@ -4,11 +4,17 @@ import NotFoundPage from "../../pages/NotFound/NotFound";
 import RegisterPage from "../../pages/RegisterPage/RegisterPage";
 import Header from "../Header/Header";
 import LetterCardListPage from "../../pages/LetterCardListPage/LetterCardListPage";
+import Modal from "../Modal/Modal";
+import { useAppSelector } from "../../redux/hooks";
 
 const Layout = (): JSX.Element => {
+  const {
+    modal: { showModal },
+  } = useAppSelector((action) => action.ui);
   return (
     <>
       <Header />
+      {showModal && <Modal />}
       <Routes>
         <Route path="/" element={<Navigate to="/register" />} />
         <Route path="/register" element={<RegisterPage />} />
