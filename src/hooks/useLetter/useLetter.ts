@@ -77,7 +77,7 @@ const useLetter = () => {
         })
       );
 
-      navigate("/letter-list");
+      navigate("/home");
     } catch {
       dispatch(
         showModalActionCreator({

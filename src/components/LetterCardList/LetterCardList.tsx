@@ -1,4 +1,3 @@
-import { ReactComponent as Edit } from "../../images/edit-01.svg";
 import { ReactComponent as Delete } from "../../images/delete-01.svg";
 import LetterCardListStyled from "./LetterCardListStyled";
 import useLetter from "../../hooks/useLetter/useLetter";
@@ -21,7 +20,7 @@ const LetterCardList = (): JSX.Element => {
         my <span>letters</span>.
       </h2>
       <div className="home-link">
-        <span>all done?</span> <Link to={"/home"}>go to create page.</Link>
+        <span>all done?</span> <Link to={"/create"}>go to create page.</Link>
       </div>
 
       {letters.map((letter) => (
@@ -30,11 +29,8 @@ const LetterCardList = (): JSX.Element => {
             <h3>{letter.title}</h3>
           </div>
           <div className="letter-card-list__wrap">
-            <img src={letter.image} alt="banff" />
+            <img width={242} height={142} src={letter.image} alt="banff" />
             <div className="letter-card-list__buttons">
-              <button aria-label="edit-button">
-                <Edit width="22" />
-              </button>
               <button
                 aria-label="delete button"
                 onClick={() => deleteLetters(letter.id)}

@@ -89,7 +89,7 @@ const CreateForm = (): JSX.Element => {
           ariaLabel={"create"}
         />
         <div className="home-link">
-          <span>what next?</span> <Link to={"/register"}>go to main page.</Link>
+          <span>what next?</span> <Link to={"/home"}>go to my letters.</Link>
         </div>
       </CreateFormStyled>
     </div>
