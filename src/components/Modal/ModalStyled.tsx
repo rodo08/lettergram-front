@@ -27,10 +27,10 @@ const ModalStyled = styled.div`
   svg {
     background-color: ${mainStyleColors.modalSuccessColorBackground};
     position: absolute;
-    margin-top: 140px;
-    margin-left: 5px;
     width: 40px;
     aspect-ratio: 1;
+    left: 170;
+    top: 188px;
     cursor: pointer;
   }
 
