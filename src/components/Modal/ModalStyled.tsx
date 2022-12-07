@@ -2,12 +2,19 @@ import styled from "styled-components";
 import mainStyleColors from "../../styles/Theme";
 
 const ModalStyled = styled.div`
-  display: flex;
-  justify-content: center;
-  margin-top: 48px;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  position: fixed;
 
   div {
+    display: flex;
     position: absolute;
+    flex-direction: column;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     font-size: 32px;
     font-weight: bolder;
     width: 236px;
