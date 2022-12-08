@@ -33,6 +33,10 @@ const DetailLetterCardStyled = styled.div`
     padding-left: 20px;
   }
 
+  img {
+    object-fit: cover;
+  }
+
   p {
     font-size: 14px;
     font-weight: 100;

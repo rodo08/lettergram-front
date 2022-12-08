@@ -30,6 +30,13 @@ const LetterCardListStyled = styled.div`
     background-color: ${mainStyleColors.backgroundColor};
   }
 
+  .delete-button {
+    :hover {
+      background-color: ${mainStyleColors.modalErrorColorBackground};
+    }
+    background-color: ${mainStyleColors.highlightColor};
+  }
+
   span {
     color: ${mainStyleColors.highlightColor};
   }
