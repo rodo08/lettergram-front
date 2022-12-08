@@ -22,5 +22,12 @@ const mockList: LettersState = {
       location: "Vancouver, British Columbia, Canada",
     },
   ],
+  currentLetter: {
+    id: "",
+    description: "",
+    image: "",
+    location: "",
+    title: "",
+  },
 };
 export default mockList;

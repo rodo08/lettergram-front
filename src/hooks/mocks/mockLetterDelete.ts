@@ -1,7 +1,7 @@
 const mockLetterDelete = {
   letters: [
     {
-      id: "6385cd4f2557ea987e2dbcd7", //6388c0b82557ea987e2dbcdd
+      id: "6385cd4f2557ea987e2dbcd7",
       title: "First letter",
       image:
         "https://m1.paperblog.com/i/647/6472849/banff-springs-hotel-hotel-lujo-el-parque-naci-L-MZt6ft.jpeg",
@@ -10,6 +10,13 @@ const mockLetterDelete = {
       location: "Banff, Alberta. Canada",
     },
   ],
+  currentLetter: {
+    id: "",
+    description: "",
+    image: "",
+    location: "",
+    title: "",
+  },
 };
 
 export default mockLetterDelete;

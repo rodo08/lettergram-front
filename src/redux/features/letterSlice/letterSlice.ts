@@ -4,6 +4,13 @@ import { Letter, LettersState } from "../../../types/letterTypes";
 
 const initialLettersState: LettersState = {
   letters: [],
+  currentLetter: {
+    id: "",
+    description: "",
+    image: "",
+    location: "",
+    title: "",
+  },
 };
 
 const letterSlice = createSlice({
@@ -26,6 +33,14 @@ const letterSlice = createSlice({
       ...initialLettersState,
       letters: [...initialLettersState.letters, action.payload],
     }),
+
+    getLetterById: (
+      currentState,
+      action: PayloadAction<Letter>
+    ): LettersState => ({
+      ...currentState,
+      currentLetter: { ...action.payload },
+    }),
   },
 });
 
@@ -33,6 +48,7 @@ export const {
   loadLetters: loadLettersActionCreator,
   deleteLetters: deleteLettersActionCreator,
   createLetter: createLetterActionCreator,
+  getLetterById: getLetterByIdActionCreator,
 } = letterSlice.actions;
 
 export const lettersReducer = letterSlice.reducer;

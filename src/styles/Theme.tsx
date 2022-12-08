@@ -1,6 +1,7 @@
 const mainStyleColors = {
   primaryColor: "#000",
   secondaryColor: "##949494",
+  lightGrey: "#707070",
   backgroundColor: "#fffeea",
   highlightColor: "#fe675d",
   strongGreen: "#1a9026",

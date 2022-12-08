@@ -2,6 +2,7 @@ import axios from "axios";
 import { useCallback } from "react";
 import {
   deleteLettersActionCreator,
+  getLetterByIdActionCreator,
   loadLettersActionCreator,
 } from "../../redux/features/letterSlice/letterSlice";
 import { useNavigate } from "react-router-dom";
@@ -88,7 +89,21 @@ const useLetter = () => {
     }
   };
 
-  return { loadLetters, deleteLetters, createLetter };
+  const getLetterById = async (id: string) => {
+    try {
+      const letter = await axios.get(`${urlApi}/letters/letter/${id}`);
+      dispatch(getLetterByIdActionCreator(letter.data.letter));
+      navigate("/detail");
+    } catch {
+      dispatch(
+        showModalActionCreator({
+          isError: true,
+          text: "we couldn't access to any letter",
+        })
+      );
+    }
+  };
+  return { loadLetters, deleteLetters, createLetter, getLetterById };
 };
 
 export default useLetter;

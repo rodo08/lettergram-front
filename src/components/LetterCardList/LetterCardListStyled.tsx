@@ -25,15 +25,23 @@ const LetterCardListStyled = styled.div`
   }
 
   button {
-    width: 50px;
-    height: 36px;
     padding-top: 5px;
-    background-color: ${mainStyleColors.highlightColor};
     border: none;
+    background-color: ${mainStyleColors.backgroundColor};
   }
 
   span {
     color: ${mainStyleColors.highlightColor};
+  }
+
+  h3 {
+    background-color: ${mainStyleColors.backgroundColor};
+  }
+
+  .cardlist-detail {
+    :hover {
+      color: ${mainStyleColors.highlightColor};
+    }
   }
 
   .letter-card-list__texts {
