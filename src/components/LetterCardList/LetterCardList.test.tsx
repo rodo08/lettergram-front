@@ -70,7 +70,7 @@ describe("Given a LetterCardList", () => {
 
       const button = screen.queryByRole("button", {
         name: labelText,
-      }) as HTMLButtonElement[];
+      });
       await userEvent.click(button!);
 
       expect(button).toBeInTheDocument();
