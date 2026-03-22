@@ -1,30 +1,92 @@
-# Components
+# Lettergram — Frontend
 
-## App
+A web application for sending and managing personal letters to your contacts.
+Built with a focus on clean architecture, global state management, and professional development workflows.
 
-### Show data
+> 🚧 Active development — authentication and letter CRUD are fully functional.
 
+## Tech Stack
+
+| Category | Technology |
+|---|---|
+| Language | TypeScript |
+| Framework | React 18 |
+| State management | Redux Toolkit |
+| Routing | React Router v6 |
+| Styling | Styled Components |
+| HTTP client | Axios |
+| Auth | JWT (jwt-decode) |
+| Testing | Jest + React Testing Library + MSW |
+| Git hooks | Husky |
+| CI/CD | GitHub Actions |
+| Code quality | SonarQube |
+
+## Getting Started
+
+### Prerequisites
+
+- Node >= 18
+- npm >= 8
+
+### Installation
+```bash
+git clone https://github.com/rodo08/lettergram-front
+cd lettergram-front
+npm install
 ```
-- Show a Lettergram logo
 
-- Show a heading level 2 with "welcome, please log in
-to continue"
+### Environment variables
 
-- Show an input with label "username" and a placeholder with the text "here goes your username"
-
-- Show an input with label "password" and a placeholder with the text "here goes your password"
-
-- Show a link with the text "forgot your password?"
-
-- Show a button with text "login"
-
-- Show a link with the text "not registered? sign in?"
+Copy `.env.example` and fill in your values:
+```bash
+cp .env.example .env
 ```
 
-### Received interactions
+### Development
+```bash
+npm start
+```
 
+### Run tests
+```bash
+npm test                    # run tests
+npm run test:coverage       # with coverage report
 ```
-- Submit form on enter or click (login button)
-- Redirect to new password form (link "forgot your password?")
-- Redirect to register form (link "not registered? sign in?")
+
+## Project Structure
 ```
+src/
+├── components/
+│   ├── App/
+│   ├── Button/
+│   ├── CreateForm/
+│   ├── DetailLetterCard/
+│   ├── Header/
+│   ├── Layout/
+│   ├── LetterCardList/
+│   └── Modal/
+├── hooks/
+│   ├── useLetter/
+│   └── useUser/
+├── pages/
+│   ├── CreateLetterPage/
+│   ├── Home/
+│   ├── LetterCardListPage/
+│   ├── NotFound/
+│   └── RegisterPage/
+├── redux/                  # Store and slices
+├── styles/                 # Global styles and theme
+└── types/                  # Shared TypeScript types
+```
+
+## Features
+
+- User authentication (login & registration)
+- Create, read and delete letters
+- Global state management with Redux Toolkit
+- Theme support via Styled Components
+- API mocking in tests with MSW
+
+## Related
+
+- [Lettergram Backend](https://github.com/rodo08/lettergram-back)
